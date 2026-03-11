@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISC Training Game - Customer Service</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="glass-container">
+                <h1>DISC Master</h1>
+                <h2>Trinh sát tâm lý khách hàng</h2>
+                <div class="intro-box">
+                    <p>Khám phá nhóm tính cách DISC của khách hàng qua các tình huống thực tế và đưa ra chiến lược phản hồi xuất sắc nhất!</p>
+                </div>
+                
+                <div class="disc-legend">
+                    <div class="legend-item" style="--color: #ff4757;">
+                        <span class="letter">D</span><span>Quyết đoán</span>
+                    </div>
+                    <div class="legend-item" style="--color: #eccc68;">
+                        <span class="letter">I</span><span>Ảnh hưởng</span>
+                    </div>
+                    <div class="legend-item" style="--color: #2ed573;">
+                        <span class="letter">S</span><span>Kiên định</span>
+                    </div>
+                    <div class="legend-item" style="--color: #1e90ff;">
+                        <span class="letter">C</span><span>Tuân thủ</span>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn pulse">Bắt Đầu Thử Thách</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="glass-container game-container">
+                <header>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div class="stats">
+                        <span id="question-counter">Câu 1/15</span>
+                        <span id="score-counter">Điểm: 0</span>
+                    </div>
+                </header>
+
+                <div class="customer-scenario">
+                    <div class="avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Customer" alt="Customer Avatar" id="customer-avatar">
+                    </div>
+                    <div class="chat-wrapper">
+                        <div class="chat-name">Khách hàng</div>
+                        <div class="chat-bubble" id="scenario-text">
+                            <!-- Text dynamically inserted -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-prompt">Dựa vào lời nói, khách hàng này thuộc nhóm nào?</div>
+
+                <div class="options-grid">
+                    <button class="option-btn" data-type="D" style="--hover-color: #ff4757; --hover-bg: rgba(255, 71, 87, 0.1);">
+                        <div class="letter-circle">D</div>
+                        <span class="desc">Dominance</span>
+                        <span class="sub-desc">Thống trị</span>
+                    </button>
+                    <button class="option-btn" data-type="I" style="--hover-color: #eccc68; --hover-bg: rgba(236, 204, 104, 0.1);">
+                        <div class="letter-circle">I</div>
+                        <span class="desc">Influence</span>
+                        <span class="sub-desc">Ảnh hưởng</span>
+                    </button>
+                    <button class="option-btn" data-type="S" style="--hover-color: #2ed573; --hover-bg: rgba(46, 213, 115, 0.1);">
+                        <div class="letter-circle">S</div>
+                        <span class="desc">Steadiness</span>
+                        <span class="sub-desc">Kiên định</span>
+                    </button>
+                    <button class="option-btn" data-type="C" style="--hover-color: #1e90ff; --hover-bg: rgba(30, 144, 255, 0.1);">
+                        <div class="letter-circle">C</div>
+                        <span class="desc">Compliance</span>
+                        <span class="sub-desc">Tuân thủ</span>
+                    </button>
+                </div>
+
+                <!-- Feedback Overlay -->
+                <div id="feedback-overlay" class="feedback-overlay hidden">
+                    <div class="feedback-content">
+                        <div class="feedback-icon" id="feedback-icon">✓</div>
+                        <h3 id="feedback-title">Chính xác!</h3>
+                        <div class="feedback-box">
+                            <p id="feedback-desc">Giải thích...</p>
+                        </div>
+                        <button id="next-btn" class="primary-btn mt-3">Tiếp tục</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="glass-container">
+                <h2>Báo cáo Năng lực L&D</h2>
+                <div class="final-score-circle">
+                    <span id="final-score-text">10/10</span>
+                </div>
+                <h3 id="result-title" class="result-highlight">Chuyên gia tâm lý!</h3>
+                <p id="result-desc">Bạn đã nắm bắt rất tốt tâm lý khách hàng.</p>
+                
+                <div class="result-tips">
+                    <p><strong>Mẹo CSKH xuất sắc:</strong> Khả năng đọc vị nhanh tính cách DISC giúp giảm 40% thời gian xử lý khiếu nại và tăng mức độ hài lòng (CSAT) lên mức tối đa.</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="restart-btn" class="primary-btn">Luyện tập lại</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
